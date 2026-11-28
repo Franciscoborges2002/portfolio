@@ -220,7 +220,7 @@ export function InformationComponent() {
           <div className="relative pt-4">
             <div className="absolute left-0 top-0 w-px h-full bg-border" />
             <ol
-              className="relative space-y-4 overflow-y-auto scrollbar-thin scrollbar-webkit"
+              className="relative space-y-4 overflow-y-auto scrollbar-none"
               style={{ maxHeight: "150px" }}
             >
               {experienceItems.map((item) => (
