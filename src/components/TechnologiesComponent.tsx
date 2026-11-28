@@ -26,7 +26,7 @@ export default function Technologies() {
   const { t } = useTranslation();
 
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 py-8">
+    <section className="w-full py-8">
       <div className="mb-6">
         <h2 className="text-2xl font-bold mb-2">{t("technologies.title")}</h2>
         <p className="text-muted-foreground">{t("technologies.subtitle")}</p>

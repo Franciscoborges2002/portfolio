@@ -26,7 +26,7 @@ export function ProjectDetailModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border-border bg-background text-foreground sm:max-w-2xl max-h-[85vh] overflow-y-auto p-0">
+      <DialogContent className="border-border bg-background text-foreground sm:max-w-3xl max-h-[85vh] overflow-y-auto p-0">
         <DialogHeader className="sr-only">
           <DialogTitle>{project.title}</DialogTitle>
           <DialogDescription>{project.shortDescription}</DialogDescription>

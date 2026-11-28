@@ -117,24 +117,10 @@
   }
 }
 
-/* Custom scrollbar utilities */
-@utility scrollbar-thin {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0, 0, 0, 0.7) white;
-}
-
-@utility scrollbar-webkit {
+/* Hide the scrollbar but keep the element scrollable (Firefox + Chrome/Safari) */
+@utility scrollbar-none {
+  scrollbar-width: none;
   &::-webkit-scrollbar {
-    width: 8px;
-  }
-  &::-webkit-scrollbar-track {
-    background-color: white;
-    border-radius: 20px;
-    border: 1px solid white;
-  }
-  &::-webkit-scrollbar-thumb {
-    background-color: white;
-    border-radius: 50px;
-    border: 1px solid white;
+    display: none;
   }
 }

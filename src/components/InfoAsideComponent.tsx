@@ -52,7 +52,7 @@ export default function InfoAside() {
         role="dialog"
         aria-modal="true"
       >
-        <div className="h-full overflow-y-auto relative">
+        <div className="h-full overflow-y-auto scrollbar-none relative">
           {/* CLOSE button in the panel's top-right corner */}
           <label
             htmlFor="info-toggle"
