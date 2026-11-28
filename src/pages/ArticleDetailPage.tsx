@@ -5,6 +5,8 @@ import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { MarkdownViewer } from "@/components/MarkdownViewer";
 import { getArticleData } from "@/lib/articles";
+import NotFound from "@/pages/NotFoundPage";
+import { DraftBadge } from "@/components/DraftBadge";
 
 /* interface TocItem { title: string; id: string }
 
@@ -19,6 +21,7 @@ export default function ArticleDetailPage() {
   const { t } = useTranslation();
   const { slug } = useParams<{ slug: string }>();
   const article = getArticleData(slug!);
+  if (!article) return <NotFound />;
   const { data, content } = article;
   const title = data.title as string | undefined;
   const image = data.image as string | undefined;
@@ -47,6 +50,7 @@ export default function ArticleDetailPage() {
         {title && (
           <h1 className="text-3xl font-bold tracking-tight text-foreground">
             {title}
+            <DraftBadge draft={article.draft} />
           </h1>
         )}
 

@@ -22,8 +22,10 @@ function getArticles() {
       return {
         slug: file.replace(/\.md$/, ""),
         lastmod: parseDate(raw),
+        draft: /^draft:\s*true\s*$/m.test(raw),
       };
-    });
+    })
+    .filter((article) => !article.draft);
 }
 
 function buildUrl(loc, lastmod, priority) {

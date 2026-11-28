@@ -2,11 +2,13 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { Separator } from "@/components/ui/separator";
 import { getSortedArticlesData } from "@/lib/articles";
+import { DraftBadge } from "@/components/DraftBadge";
 
 interface Article {
   slug: string;
   title: string;
   date: string;
+  draft: boolean;
 }
 
 interface GroupedArticles {
@@ -43,6 +45,7 @@ export default function ArticlesPage() {
                       >
                         <h3 className="text-sm font-medium text-muted-foreground">
                           {article.title}
+                          <DraftBadge draft={article.draft} />
                         </h3>
                         <p className="text-xs text-muted-foreground/50">
                           {article.date}

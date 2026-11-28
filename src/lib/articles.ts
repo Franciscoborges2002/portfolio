@@ -15,15 +15,21 @@ function parseArticle(filePath: string, raw: string) {
     slug: getSlugFromPath(filePath),
     title: data.title as string,
     date: data.date as string,
+    draft: data.draft === "true",
     data,
     content,
   };
 }
 
+// articles with `draft: true` in the frontmatter only show up in `npm run dev`
+function isVisible(article: ReturnType<typeof parseArticle>) {
+  return import.meta.env.DEV || !article.draft;
+}
+
 function getAllArticles() {
-  return Object.entries(rawFiles).map(([path, raw]) =>
-    parseArticle(path, raw as string)
-  );
+  return Object.entries(rawFiles)
+    .map(([path, raw]) => parseArticle(path, raw as string))
+    .filter(isVisible);
 }
 
 export function getSortedArticlesData() {
@@ -54,11 +60,7 @@ export function getSortedArticlesData() {
 }
 
 export function getArticleData(slug: string) {
-  const entry = Object.entries(rawFiles).find(
-    ([filePath]) => getSlugFromPath(filePath) === slug
-  );
-  if (!entry) throw new Error(`Article not found: ${slug}`);
-  return parseArticle(entry[0], entry[1] as string);
+  return getAllArticles().find((article) => article.slug === slug) ?? null;
 }
 
 export function getNewestArticles() {

@@ -172,7 +172,9 @@ export function InformationComponent() {
               className="mt-2 text-sm text-primary hover:text-primary/60 transition-all duration-200 cursor-pointer"
               onClick={() => setShowAll(!showAll)}
             >
-              {showAll ? t("aside.showLess") : t("aside.showMore")}
+              {showAll
+                ? t("aside.showLess")
+                : t("aside.showMore", { count: allTechs.length - 5 })}
             </button>
           )}
         </CardContent>
