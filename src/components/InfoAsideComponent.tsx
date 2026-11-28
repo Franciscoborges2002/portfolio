@@ -1,8 +1,11 @@
 import { InformationComponent } from "./InformationComponent";
 import { PanelLeftOpen, PanelLeftClose } from "lucide-react";
 import { Button } from "./ui/button";
+import { useTranslation } from "react-i18next";
 
 export default function InfoAside() {
+  const { t } = useTranslation();
+
   return (
     <div className="relative w-full">
       {/* Large screens */}
@@ -27,7 +30,7 @@ export default function InfoAside() {
         >
           <span>
             <PanelLeftOpen className="h-5 w-5 inline-block" />
-            <span className="text-sm ml-2">Info</span>
+            <span className="text-sm ml-2">{t("aside.info")}</span>
           </span>
         </Button>
       </label>
@@ -63,7 +66,7 @@ export default function InfoAside() {
             >
               <span>
                 <PanelLeftClose className="h-5 w-5 inline-block" />
-                <span className="text-sm ml-2">Close</span>
+                <span className="text-sm ml-2">{t("aside.close")}</span>
               </span>
             </Button>
           </label>

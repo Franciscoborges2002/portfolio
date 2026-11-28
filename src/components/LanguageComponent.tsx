@@ -15,7 +15,7 @@ const LANGUAGES = [
 ];
 
 export function LanguageComponent() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   useEffect(() => {
     const saved = localStorage.getItem("lang");
@@ -38,7 +38,7 @@ export function LanguageComponent() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon">
           <span className="text-lg">{current.flag}</span>
-          <span className="sr-only">Change language</span>
+          <span className="sr-only">{t("language.change")}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="cursor-pointer">

@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/data/projects";
+import { useTranslation } from "react-i18next";
 
 interface ProjectDetailModalProps {
   project: Project | null;
@@ -20,6 +21,7 @@ export function ProjectDetailModal({
   open,
   onOpenChange,
 }: ProjectDetailModalProps) {
+  const { t } = useTranslation();
   if (!project) return null;
 
   return (
@@ -49,7 +51,7 @@ export function ProjectDetailModal({
                   rel="noopener noreferrer"
                   className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  GitHub <ExternalLink className="h-3 w-3" />
+                  {t("projects.github")} <ExternalLink className="h-3 w-3" />
                 </a>
               )}
               {project.demo && (
@@ -59,7 +61,7 @@ export function ProjectDetailModal({
                   rel="noopener noreferrer"
                   className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  Live <ExternalLink className="h-3 w-3" />
+                  {t("projects.live")} <ExternalLink className="h-3 w-3" />
                 </a>
               )}
             </div>
@@ -78,12 +80,12 @@ export function ProjectDetailModal({
           {project.tech && project.tech.length > 0 && (
             <div>
               <h3 className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
-                Tech Stack
+                {t("projects.techStack")}
               </h3>
               <div className="flex flex-wrap gap-2">
-                {project.tech.map((t) => (
-                  <Badge key={t} variant="outline">
-                    {t}
+                {project.tech.map((tech) => (
+                  <Badge key={tech} variant="outline">
+                    {tech}
                   </Badge>
                 ))}
               </div>
@@ -92,7 +94,7 @@ export function ProjectDetailModal({
 
           <div>
             <h3 className="text-xs uppercase tracking-wider text-muted-foreground mb-1">
-              About
+              {t("projects.about")}
             </h3>
             <p className="text-sm leading-relaxed text-foreground/80">
               {project.longDescription ?? project.shortDescription}
@@ -102,7 +104,7 @@ export function ProjectDetailModal({
           {project.takeaways && project.takeaways.length > 0 && (
             <div>
               <h3 className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
-                Key Takeaways
+                {t("projects.takeaways")}
               </h3>
               <ul className="space-y-1.5">
                 {project.takeaways.map((item, i) => (

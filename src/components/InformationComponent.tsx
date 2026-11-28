@@ -11,11 +11,33 @@ import { siGithub, siTryhackme } from "simple-icons";
 import { techCategories, colorMap } from "@/data/technologies";
 import { useTranslation } from "react-i18next";
 
+interface ExperienceItem {
+  period: string;
+  role: string;
+  company: string;
+  companyUrl: string;
+  description: string;
+}
+
+interface EducationItem {
+  period: string;
+  degree: string;
+  institution: string;
+  institutionUrl: string;
+  description: string;
+}
+
 export function InformationComponent() {
   const { t } = useTranslation();
   const allTechs = techCategories.flatMap((category) => category.technologies);
   const [showAll, setShowAll] = useState(false);
   const visibleTechs = showAll ? allTechs : allTechs.slice(0, 5);
+  const experienceItems = t("aside.experienceItems", {
+    returnObjects: true,
+  }) as ExperienceItem[];
+  const educationItems = t("aside.educationItems", {
+    returnObjects: true,
+  }) as EducationItem[];
 
   return (
     <div className="space-y-6">
@@ -159,7 +181,7 @@ export function InformationComponent() {
 
       <Card>
         <CardHeader className="flex flex-row justify-between">
-          <CardTitle>Skills</CardTitle>
+          <CardTitle>{t("aside.skills")}</CardTitle>
           <Link to="/#technologies">
             <ArrowRight className="w-5 h-5 text-primary/90 hover:text-primary/50 transition-all duration-150" />
           </Link>
@@ -201,54 +223,8 @@ export function InformationComponent() {
               className="relative space-y-4 overflow-y-auto scrollbar-thin scrollbar-webkit"
               style={{ maxHeight: "150px" }}
             >
-              {[
-                {
-                  period: "November 2026 - present",
-                  role: "Fullstack Developer",
-                  company: "@CJR Renewables",
-                  url: "https://www.cjr-renewables.com/",
-                  description: "",
-                },
-                {
-                  period: "December 2024 - June 2026",
-                  role: "Backend Developer",
-                  company: "@ccg",
-                  url: "https://ccg.pt/",
-                  description: "",
-                },
-                {
-                  period: "November 2024 - November 2025",
-                  role: "Mobile/Frontend Developer",
-                  company: "@AIS.SC",
-                  url: "https://aissc.dsi.uminho.pt/",
-                  description:
-                    "Worked as lead mobile & frontend developer. Conducted a team of 3 developers to build the interface for the event application.",
-                },
-                {
-                  period: "December 2022 - October 2023",
-                  role: "Backend Developer",
-                  company: "@AIS.SC",
-                  url: "https://aissc.dsi.uminho.pt/",
-                  description:
-                    "Worked mainly in backend, modifying, upgrading and researching new features to service.",
-                },
-                {
-                  period: "April 2022 - October 2024",
-                  role: "ioAcademy",
-                  company: "@ioTech",
-                  url: "https://iotech.pt/",
-                  description: "Made various projects in trade of formation.",
-                },
-                {
-                  period: "June 2022 - September 2022",
-                  role: "ioSummer - Internship",
-                  company: "@ioTech",
-                  url: "https://iotech.pt/",
-                  description:
-                    "Made an integration between APIs for an Industry 4.0 project.",
-                },
-              ].map((item, i) => (
-                <li key={i} className="ml-4">
+              {experienceItems.map((item) => (
+                <li key={`${item.company}-${item.period}`} className="ml-4">
                   <div className="absolute w-3 h-3 bg-border rounded-full mt-1.5 -left-1.5 border border-background" />
                   <time className="mb-1 text-sm font-normal leading-none text-muted-foreground">
                     {item.period}
@@ -256,11 +232,11 @@ export function InformationComponent() {
                   <h3 className="text-sm font-semibold">{item.role}</h3>
                   <h3 className="text-sm font-semibold hover:underline">
                     <a
-                      href={item.url}
+                      href={item.companyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {item.company}
+                      @{item.company}
                     </a>
                   </h3>
                   {item.description && (
@@ -283,25 +259,8 @@ export function InformationComponent() {
           <div className="relative pt-4">
             <div className="absolute left-0 top-0 w-px h-full bg-border" />
             <ol className="relative space-y-4">
-              {[
-                {
-                  period: "September 2023 - Present",
-                  degree:
-                    "Master in Engineering and Management of Information Systems",
-                  institution: "@Uminho",
-                  url: "https://www.uminho.pt/PT",
-                  description: "",
-                },
-                {
-                  period: "September 2020 - June 2023",
-                  degree:
-                    "Bachelor in Engineering and Management of Information Systems",
-                  institution: "@Uminho",
-                  url: "https://www.uminho.pt/PT",
-                  description: "Finished with: 14.994/20",
-                },
-              ].map((item, i) => (
-                <li key={i} className="ml-4">
+              {educationItems.map((item) => (
+                <li key={`${item.institution}-${item.period}`} className="ml-4">
                   <div className="absolute w-3 h-3 bg-border rounded-full mt-1.5 -left-1.5 border border-background" />
                   <time className="mb-1 text-sm font-normal leading-none text-muted-foreground">
                     {item.period}
@@ -309,11 +268,11 @@ export function InformationComponent() {
                   <h3 className="text-sm font-semibold">{item.degree}</h3>
                   <h3 className="text-sm font-semibold hover:underline">
                     <a
-                      href={item.url}
+                      href={item.institutionUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {item.institution}
+                      @{item.institution}
                     </a>
                   </h3>
                   {item.description && (

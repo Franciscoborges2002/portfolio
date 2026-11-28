@@ -1,10 +1,13 @@
 import { Github } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export function Footer() {
+  const { t } = useTranslation();
+
   return (
     <footer className="flex flex-row flex-wrap justify-center items-center gap-3 px-5 pb-5">
       <p>
-        Made with ❤️ by{" "}
+        {t("footer.madeWith")}{" "}
         <a
           href="https://github.com/Franciscoborges2002"
           target="_blank"

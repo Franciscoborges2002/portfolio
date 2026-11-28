@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/data/projects";
+import { useTranslation } from "react-i18next";
 
 export function ProjectCard({
   project,
@@ -16,6 +17,8 @@ export function ProjectCard({
   project: Project;
   onClick: () => void;
 }) {
+  const { t } = useTranslation();
+
   return (
     <Card
       className="flex flex-col overflow-hidden cursor-pointer transition-shadow hover:shadow-lg"
@@ -48,7 +51,7 @@ export function ProjectCard({
         </p>
         {project.tech && (
           <div className="flex flex-row gap-2">
-            <h3>Tech</h3>
+            <h3>{t("projects.tech")}</h3>
             <div className="flex flex-wrap gap-2 mb-4">
               {project.tech.map((tech, i) => (
                 <Badge key={i} variant="secondary">
@@ -71,7 +74,7 @@ export function ProjectCard({
               rel="noopener noreferrer"
               className="flex flex-row items-center"
             >
-              <p>GitHub</p>
+              <p>{t("projects.github")}</p>
               <ExternalLink className="ml-2 h-3 w-3" />
             </a>
           )}
@@ -82,7 +85,7 @@ export function ProjectCard({
               rel="noopener noreferrer"
               className="flex flex-row items-center"
             >
-              <p>Live</p>
+              <p>{t("projects.live")}</p>
               <ExternalLink className="ml-2 h-3 w-3" />
             </a>
           )}

@@ -36,7 +36,7 @@ export function BookDetailModal({
         <DialogHeader>
           <DialogTitle className="sr-only">{book.title}</DialogTitle>
           <DialogDescription className="sr-only">
-            Details about {book.title}
+            {t("books.details", { title: book.title })}
           </DialogDescription>
         </DialogHeader>
 
@@ -66,14 +66,16 @@ export function BookDetailModal({
 
         <div className="flex gap-4 text-xs text-muted-foreground">
           <p>ISBN: {book.isbn}</p>
-          <p>Language: {book.language}</p>
+          <p>
+            {t("books.language")}: {book.language}
+          </p>
         </div>
 
         <div className="mt-2 space-y-4">
           {book.thoughts && (
             <div>
               <h3 className="text-xs uppercase tracking-wider text-muted-foreground mb-1">
-                My Thoughts
+                {t("books.thoughts")}
               </h3>
               <p className="text-sm leading-relaxed text-foreground/70">
                 {book.thoughts}
@@ -84,13 +86,13 @@ export function BookDetailModal({
           {book.takeaways.length > 0 && (
             <div>
               <h3 className="text-xs uppercase tracking-wider text-muted-foreground mb-2">
-                Key Takeaways
+                {t("books.takeaways")}
               </h3>
               <ul className="space-y-1.5">
-                {book.takeaways.map((t, i) => (
+                {book.takeaways.map((takeaway, i) => (
                   <li key={i} className="flex gap-2 text-sm text-foreground/70">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/30" />
-                    {t}
+                    {takeaway}
                   </li>
                 ))}
               </ul>
