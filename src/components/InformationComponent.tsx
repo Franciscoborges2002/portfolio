@@ -178,40 +178,7 @@ export function InformationComponent() {
           </div>
         </CardContent>
       </Card>
-
-      <Card>
-        <CardHeader className="flex flex-row justify-between">
-          <CardTitle>{t("aside.skills")}</CardTitle>
-          <Link to="/#technologies">
-            <ArrowRight className="w-5 h-5 text-primary/90 hover:text-primary/50 transition-all duration-150" />
-          </Link>
-        </CardHeader>
-        <CardContent className="space-y-2">
-          <div className="flex flex-wrap gap-2">
-            {visibleTechs.map((tech) => (
-              <Badge
-                key={tech.name}
-                variant="outline"
-                className={`cursor-pointer text-xs ${colorMap[tech.color]}`}
-              >
-                <div className="w-2 h-2 rounded-full bg-current mr-2 opacity-60" />
-                {tech.name}
-              </Badge>
-            ))}
-          </div>
-          {allTechs.length > 5 && (
-            <button
-              className="mt-2 text-sm text-primary hover:text-primary/60 transition-all duration-200 cursor-pointer"
-              onClick={() => setShowAll(!showAll)}
-            >
-              {showAll
-                ? t("aside.showLess")
-                : t("aside.showMore", { count: allTechs.length - 5 })}
-            </button>
-          )}
-        </CardContent>
-      </Card>
-
+      {/* Experience Section */}
       <Card>
         <CardHeader>
           <CardTitle>{t("aside.experience")}</CardTitle>
@@ -220,12 +187,12 @@ export function InformationComponent() {
           <div className="relative pt-4">
             <div className="absolute left-0 top-0 w-px h-full bg-border" />
             <ol
-              className="relative space-y-4 overflow-y-auto scrollbar-none"
+              className="relative -ml-2 pl-2 space-y-4 overflow-y-auto scrollbar-none"
               style={{ maxHeight: "150px" }}
             >
               {experienceItems.map((item) => (
                 <li key={`${item.company}-${item.period}`} className="ml-4">
-                  <div className="absolute w-3 h-3 bg-border rounded-full mt-1.5 -left-1.5 border border-background" />
+                  <div className="absolute w-3 h-3 bg-border rounded-full mt-1.5 left-0.5 border border-background" />
                   <time className="mb-1 text-sm font-normal leading-none text-muted-foreground">
                     {item.period}
                   </time>
@@ -250,7 +217,7 @@ export function InformationComponent() {
           </div>
         </CardContent>
       </Card>
-
+      {/* Education section */}
       <Card>
         <CardHeader>
           <CardTitle>{t("aside.education")}</CardTitle>
@@ -284,6 +251,39 @@ export function InformationComponent() {
               ))}
             </ol>
           </div>
+        </CardContent>
+      </Card>
+      {/* Skills/tech section */}
+      <Card>
+        <CardHeader className="flex flex-row justify-between">
+          <CardTitle>{t("aside.skills")}</CardTitle>
+          <Link to="/#technologies">
+            <ArrowRight className="w-5 h-5 text-primary/90 hover:text-primary/50 transition-all duration-150" />
+          </Link>
+        </CardHeader>
+        <CardContent className="space-y-2">
+          <div className="flex flex-wrap gap-2">
+            {visibleTechs.map((tech) => (
+              <Badge
+                key={tech.name}
+                variant="outline"
+                className={`cursor-pointer text-xs ${colorMap[tech.color]}`}
+              >
+                <div className="w-2 h-2 rounded-full bg-current mr-2 opacity-60" />
+                {tech.name}
+              </Badge>
+            ))}
+          </div>
+          {allTechs.length > 5 && (
+            <button
+              className="mt-2 text-sm text-primary hover:text-primary/60 transition-all duration-200 cursor-pointer"
+              onClick={() => setShowAll(!showAll)}
+            >
+              {showAll
+                ? t("aside.showLess")
+                : t("aside.showMore", { count: allTechs.length - 5 })}
+            </button>
+          )}
         </CardContent>
       </Card>
     </div>
