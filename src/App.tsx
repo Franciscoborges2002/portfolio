@@ -14,11 +14,12 @@ export default function App() {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <Header />
-      <main className="pb-20 grid lg:gap-20 lg:grid-cols-[1fr_3fr] lg:px-20">
-        <div className="w-full pt-20">
+      {/* pt-20 clears the fixed header; it's the only top spacing, so every page starts at the same height */}
+      <main className="pt-20 pb-20 grid lg:grid-cols-[20rem_1fr] xl:grid-cols-[22rem_1fr] lg:gap-6 lg:px-10 xl:px-16">
+        <div className="w-full">
           <InfoAside />
         </div>
-        <div className="lg:pt-20 md:pt-0">
+        <div className="min-w-0">
           <Routes>
             <Route path="/" element={<PortfolioPage />} />
             <Route path="/projects" element={<ProjectsPage />} />

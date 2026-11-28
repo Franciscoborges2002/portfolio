@@ -29,8 +29,8 @@ export default function ArticleDetailPage() {
   const headings = getHeadings(content);
 
   return (
-    <div className="min-h-screen px-5 bg-background">
-      <main className="container mx-auto p-4 pt-2 pb-20 lg:px-20 flex flex-col gap-6">
+    <div className="w-full px-5">
+      <article className="flex flex-col gap-6">
         <div className="flex items-center justify-between">
           <Link to="/articles" className="flex items-center hover:underline">
             <ArrowLeft className="mr-2 h-4 w-4" />
@@ -86,7 +86,7 @@ export default function ArticleDetailPage() {
             ))}
           </div>
         )}
-      </main>
+      </article>
     </div>
   );
 }
