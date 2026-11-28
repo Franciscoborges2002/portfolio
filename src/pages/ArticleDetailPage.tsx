@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { MarkdownViewer } from "@/components/MarkdownViewer";
 import { getArticleData } from "@/lib/articles";
+import { getHeadings } from "@/lib/headings";
 import NotFound from "@/pages/NotFoundPage";
 import { DraftBadge } from "@/components/DraftBadge";
 
@@ -25,9 +26,7 @@ export default function ArticleDetailPage() {
   const { data, content } = article;
   const title = data.title as string | undefined;
   const image = data.image as string | undefined;
-
-  console.log(data);
-  console.log(content);
+  const headings = getHeadings(content);
 
   return (
     <div className="min-h-screen px-5 bg-background">
@@ -52,6 +51,29 @@ export default function ArticleDetailPage() {
             {title}
             <DraftBadge draft={article.draft} />
           </h1>
+        )}
+
+        {headings.length > 1 && (
+          <nav
+            aria-label={t("articles.tableOfContents")}
+            className="rounded-xl border border-border bg-card p-4"
+          >
+            <p className="mb-2 text-sm font-semibold text-foreground">
+              {t("articles.tableOfContents")}
+            </p>
+            <ol className="list-decimal space-y-1 pl-5 text-sm">
+              {headings.map((heading) => (
+                <li key={heading.id}>
+                  <a
+                    href={`#${heading.id}`}
+                    className="text-muted-foreground hover:text-foreground hover:underline"
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         )}
 
         <MarkdownViewer content={content} />

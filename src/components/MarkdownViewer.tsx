@@ -1,6 +1,18 @@
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
+import { isValidElement, type ReactNode } from "react";
+import { slugify } from "@/lib/headings";
+
+// plain text of a heading, e.g. "Using **Arduino**" -> "Using Arduino"
+function getText(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(getText).join("");
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return getText(node.props.children);
+  }
+  return "";
+}
 
 export const MarkdownViewer = ({ content }: { content: string }) => (
   <div className="prose max-w-none dark:prose-invert prose-headings:text-foreground prose-p:text-secondary-foreground prose-a:text-secondary-foreground prose-a:no-underline prose-ul:text-secondary-foreground prose-ol:text-secondary-foreground prose-strong:text-secondary-foreground prose-code:bg-muted prose-code:text-foreground prose-code:rounded prose-code:px-1 prose-code:py-0.5 prose-code:text-sm prose-code:font-mono">
@@ -42,7 +54,15 @@ export const MarkdownViewer = ({ content }: { content: string }) => (
           );
         },
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        h2: ({ node, ...props }) => <h2 {...props} className="scroll-mt-24" />,
+        h2: ({ node, id, children, ...props }) => (
+          <h2
+            {...props}
+            id={id ?? slugify(getText(children))}
+            className="scroll-mt-24"
+          >
+            {children}
+          </h2>
+        ),
       }}
       remarkPlugins={[remarkGfm]}
       remarkRehypeOptions={{

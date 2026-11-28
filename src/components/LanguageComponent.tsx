@@ -11,6 +11,7 @@ import {
 const LANGUAGES = [
   { code: "en", label: "English", flag: "🇺🇸" },
   { code: "pt", label: "Português", flag: "🇵🇹" },
+  { code: "es", label: "Español", flag: "🇪🇸" },
 ];
 
 export function LanguageComponent() {
@@ -29,7 +30,8 @@ export function LanguageComponent() {
   };
 
   const current =
-    LANGUAGES.find((l) => l.code === i18n.language) ?? LANGUAGES[0];
+    // resolvedLanguage turns browser codes like "pt-PT" into "pt"
+    LANGUAGES.find((l) => l.code === i18n.resolvedLanguage) ?? LANGUAGES[0];
 
   return (
     <DropdownMenu>

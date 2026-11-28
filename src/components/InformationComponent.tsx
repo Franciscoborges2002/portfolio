@@ -42,7 +42,17 @@ export function InformationComponent() {
                   @uminho
                 </a>
               </p>
-              <p className="text-muted-foreground">{t("aside.working")}</p>
+              <p className="text-muted-foreground">
+                {t("aside.working")}{" "}
+                <a
+                  href="https://www.cjr-renewables.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
+                  @CJR Renewables
+                </a>
+              </p>
             </div>
           </div>
         </CardHeader>
