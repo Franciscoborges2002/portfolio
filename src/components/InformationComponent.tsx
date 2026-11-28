@@ -61,7 +61,7 @@ export function InformationComponent() {
                   rel="noopener noreferrer"
                   className="hover:underline"
                 >
-                  @uminho
+                  @Uminho
                 </a>
               </p>
               <p className="text-muted-foreground">
