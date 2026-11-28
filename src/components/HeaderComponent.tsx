@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Notch } from "./NotchComponent";
@@ -5,8 +6,37 @@ import { ThemeToggle } from "./ThemeToggle";
 import { Menu, X } from "lucide-react";
 import { LanguageComponent } from "./LanguageComponent";
 
+const NAV_LINKS = [
+  { to: "/", key: "header.home" },
+  { to: "/projects", key: "header.projects" },
+  { to: "/articles", key: "header.articles" },
+  { to: "/books", key: "header.books" },
+];
+
 export function Header() {
   const { t } = useTranslation();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeMenu = () => setMenuOpen(false);
+
+  // close the mobile menu on a tap outside it or on Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function handlePointerDown(event: PointerEvent) {
+      if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-sm">
@@ -35,64 +65,46 @@ export function Header() {
             <ThemeToggle />
           </nav>
 
-          <div className="relative md:hidden">
-            <input
-              id="nav-pop"
-              type="checkbox"
-              tabIndex={-1}
-              className="peer sr-only fixed top-2 right-2"
-            />
-
-            <label
-              htmlFor="nav-pop"
+          <div ref={menuRef} className="relative md:hidden">
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
               className="p-2 rounded-lg hover:bg-muted cursor-pointer inline-flex"
-              aria-label="Open menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
             >
-              <Menu className="h-5 w-5 peer-checked:hidden" />
-              <X className="h-5 w-5 hidden peer-checked:block" />
-            </label>
+              {menuOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
+            </button>
 
             <div
-              className="absolute right-0 top-full mt-2 z-50 w-56 origin-top
+              id="mobile-menu"
+              className={`absolute right-0 top-full mt-2 z-50 w-56 origin-top
                          rounded-xl border border-border bg-popover/95 backdrop-blur
-                         shadow-lg opacity-0 scale-95 translate-y-1 pointer-events-none
-                         transition-all duration-150
-                         peer-checked:opacity-100 peer-checked:scale-100 peer-checked:translate-y-0 peer-checked:pointer-events-auto"
+                         shadow-lg transition-all duration-150
+                         ${menuOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 translate-y-1 pointer-events-none invisible"}`}
             >
               <nav className="py-2 text-popover-foreground">
-                <Link className="block px-3 py-2 rounded hover:bg-muted" to="/">
-                  {t("header.home")}
-                </Link>
-                <Link
-                  className="block px-3 py-2 rounded hover:bg-muted"
-                  to="/projects"
-                >
-                  {t("header.projects")}
-                </Link>
-                <Link
-                  className="block px-3 py-2 rounded hover:bg-muted"
-                  to="/articles"
-                >
-                  {t("header.articles")}
-                </Link>
-                <Link
-                  className="block px-3 py-2 rounded hover:bg-muted"
-                  to="/books"
-                >
-                  {t("header.books")}
-                </Link>
+                {NAV_LINKS.map(({ to, key }) => (
+                  <Link
+                    key={to}
+                    to={to}
+                    onClick={closeMenu}
+                    className="block px-3 py-2 rounded hover:bg-muted"
+                  >
+                    {t(key)}
+                  </Link>
+                ))}
                 <div className="flex flex-row items-center gap-2 px-1 pt-1">
                   <LanguageComponent />
                   <ThemeToggle />
                 </div>
               </nav>
             </div>
-
-            <label
-              htmlFor="nav-pop"
-              aria-hidden="true"
-              className="fixed inset-0 z-40 hidden peer-checked:block cursor-default"
-            />
           </div>
         </div>
       </div>

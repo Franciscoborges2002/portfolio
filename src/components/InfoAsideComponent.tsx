@@ -9,7 +9,7 @@ export default function InfoAside() {
   return (
     <div className="relative w-full">
       {/* Large screens */}
-      <aside className="hidden lg:block w-86 shrink-0">
+      <aside className="hidden lg:block w-full">
         <InformationComponent />
       </aside>
 
