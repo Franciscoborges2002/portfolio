@@ -46,7 +46,8 @@ export default function HighlightedProjectsCard({
                   </div>
                 </div>
 
-                <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                {/* always visible on touch screens, revealed on hover/focus elsewhere */}
+                <div className="flex gap-2 transition-opacity duration-200 pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100">
                   {project.demo && (
                     <Button
                       size="sm"

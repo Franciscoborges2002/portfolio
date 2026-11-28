@@ -11,10 +11,11 @@ import {
 const LANGUAGES = [
   { code: "en", label: "English", flag: "🇺🇸" },
   { code: "pt", label: "Português", flag: "🇵🇹" },
+  { code: "es", label: "Español", flag: "🇪🇸" },
 ];
 
 export function LanguageComponent() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   useEffect(() => {
     const saved = localStorage.getItem("lang");
@@ -29,14 +30,15 @@ export function LanguageComponent() {
   };
 
   const current =
-    LANGUAGES.find((l) => l.code === i18n.language) ?? LANGUAGES[0];
+    // resolvedLanguage turns browser codes like "pt-PT" into "pt"
+    LANGUAGES.find((l) => l.code === i18n.resolvedLanguage) ?? LANGUAGES[0];
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon">
           <span className="text-lg">{current.flag}</span>
-          <span className="sr-only">Change language</span>
+          <span className="sr-only">{t("language.change")}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="cursor-pointer">

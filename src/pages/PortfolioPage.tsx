@@ -4,6 +4,7 @@ import { Link } from "react-router";
 
 import { projects } from "../data/projects";
 import { getNewestArticles } from "@/lib/articles";
+import { DraftBadge } from "@/components/DraftBadge";
 
 import HighlightedProjectsCard from "@/components/HighlightedProjectsCard";
 import Technologies from "@/components/TechnologiesComponent";
@@ -62,6 +63,7 @@ export default function PortfolioPage() {
                 <div className="flex flex-row items-center justify-between px-5">
                   <h2 className="text-lg no-underline p-0 mt-2 mb-2">
                     {article.title}
+                    <DraftBadge draft={article.draft} />
                   </h2>
                   <p className="text-xs text-muted-foreground m-0">
                     {article.date}

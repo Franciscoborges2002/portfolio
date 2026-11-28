@@ -56,7 +56,7 @@ export const books: Book[] = [
   },
   {
     id: "1",
-    title: "Zero to One. Notes on Start Ups, or How to Build the Future",
+    title: "Zero to One: Notes on Startups, or How to Build the Future",
     author: "Peter Thiel",
     year: 2015,
     coverUrl: "https://m.media-amazon.com/images/I/71uAI28kJuL._SY342_.jpg",
@@ -95,7 +95,7 @@ export const books: Book[] = [
   },
   {
     id: "4",
-    title: "My Letter to My Father",
+    title: "Carta ao Pai",
     author: "Franz Kafka",
     year: 1919,
     coverUrl:
@@ -109,7 +109,7 @@ export const books: Book[] = [
   {
     id: "5",
     title: "White Nights",
-    author: "Fiódor Dostoiévski",
+    author: "Fyodor Dostoevsky",
     year: 1848,
     coverUrl:
       "https://img.wook.pt/images/white-nights-fiodor-dostoievski/MXwxNjk0MTk0N3wxMjU2MjYxMnwxNzc4MjI0MDAyMDAwfHdlYnA=/550x",
@@ -121,7 +121,7 @@ export const books: Book[] = [
   },
   {
     id: "6",
-    title: "Warren Buffett And The Interpretation Of Financial Statements",
+    title: "Warren Buffett and the Interpretation of Financial Statements",
     author: "David Clark & Mary Buffett",
     year: 2011,
     coverUrl:

@@ -6,11 +6,11 @@
     "books": "Libros"
   },
   "notch": {
-    "text": "Abierto a Oportunidades"
+    "text": "Actualmente trabajando"
   },
   "aside": {
     "role": "Máster en Ingeniería y Gestión de Sistemas de Información",
-    "working": "Abierto a oportunidades",
+    "working": "Trabajando",
     "location": "Portugal",
     "downloadCV": "Descargar CV",
     "contactMe": "Contactar",
@@ -28,14 +28,14 @@
         "description": ""
       },
       {
-        "period": "Diciembre 2024 - presente",
+        "period": "Diciembre 2024 - Junio 2026",
         "role": "Backend Developer & Researcher",
         "company": "ccg",
         "companyUrl": "https://ccg.pt/",
         "description": ""
       },
       {
-        "period": "Noviembre 2024 - presente",
+        "period": "Noviembre 2024 - Noviembre 2025",
         "role": "Mobile/Frontend Developer",
         "company": "AIS.SC",
         "companyUrl": "https://aissc.dsi.uminho.pt/",
@@ -50,7 +50,7 @@
       },
       {
         "period": "Abril 2022 - Octubre 2024",
-        "role": "Junior Backend Developer",
+        "role": "Junior Backend Developer · ioAcademy",
         "company": "ioTech",
         "companyUrl": "https://iotech.pt/",
         "description": "Realicé varios proyectos a cambio de formación."
@@ -65,7 +65,7 @@
     ],
     "educationItems": [
       {
-        "period": "Septiembre 2023 - Presente",
+        "period": "Septiembre 2023 - presente",
         "degree": "Máster en Ingeniería y Gestión de Sistemas de Información",
         "institution": "Uminho",
         "institutionUrl": "https://www.uminho.pt/PT",
@@ -78,7 +78,9 @@
         "institutionUrl": "https://www.uminho.pt/PT",
         "description": "Finalizado con: 14.994/20"
       }
-    ]
+    ],
+    "info": "Info",
+    "close": "Cerrar"
   },
   "home": {
     "readmeTitle": "🙋 README.md",
@@ -93,7 +95,11 @@
   "projects": {
     "title": "Proyectos",
     "github": "GitHub",
-    "live": "Ver"
+    "live": "Ver",
+    "tech": "Tecnologías",
+    "techStack": "Stack Tecnológico",
+    "about": "Acerca de",
+    "takeaways": "Aprendizajes Clave"
   },
   "books": {
     "title": "Libros",
@@ -102,7 +108,11 @@
       "finished": "Leído",
       "abandoned": "Abandonado",
       "want-to-read": "Quiero Leer"
-    }
+    },
+    "thoughts": "Mi Opinión",
+    "takeaways": "Aprendizajes Clave",
+    "language": "Idioma",
+    "details": "Detalles sobre {{title}}"
   },
   "articles": {
     "title": "Artículos",
@@ -125,6 +135,13 @@
   "language": {
     "en": "English",
     "pt": "Português",
-    "es": "Español"
+    "es": "Español",
+    "change": "Cambiar idioma"
+  },
+  "theme": {
+    "toggle": "Cambiar tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
   }
 }

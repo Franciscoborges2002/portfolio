@@ -47,7 +47,7 @@ export const techCategories: TechCategory[] = [
       { name: "TypeScript", color: "typescript" },
       { name: "Tailwind CSS", color: "tailwind" },
       { name: "Vue.js", color: "vue" },
-      { name: "Javascript", color: "javascript" },
+      { name: "JavaScript", color: "javascript" },
     ],
   },
   {
@@ -56,7 +56,7 @@ export const techCategories: TechCategory[] = [
     technologies: [
       { name: "Node.js", color: "node" },
       { name: "Express", color: "express" },
-      { name: "Goland", color: "golang" },
+      { name: "Go", color: "golang" },
       { name: "Spring Boot", color: "spring" },
     ],
   },

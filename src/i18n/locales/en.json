@@ -6,11 +6,11 @@
     "books": "Books"
   },
   "notch": {
-    "text": "Open to Work"
+    "text": "Currently working"
   },
   "aside": {
     "role": "Master in Engineering and Management of Information Systems",
-    "working": "Open to work",
+    "working": "Working",
     "location": "Portugal",
     "downloadCV": "Download CV",
     "contactMe": "Contact Me",
@@ -28,32 +28,32 @@
         "description": ""
       },
       {
-        "period": "December 2024 - present",
+        "period": "December 2024 - June 2026",
         "role": "Backend Developer & Researcher",
         "company": "ccg",
         "companyUrl": "https://ccg.pt/",
         "description": ""
       },
       {
-        "period": "November 2024 - present",
+        "period": "November 2024 - November 2025",
         "role": "Mobile/Frontend Developer",
         "company": "AIS.SC",
         "companyUrl": "https://aissc.dsi.uminho.pt/",
-        "description": "Worked as lead mobile & frontend developer. Conducted a team of 3 developers to build the interface for the event application."
+        "description": "Worked as lead mobile & frontend developer. Led a team of 3 developers to build the interface for the event application."
       },
       {
         "period": "December 2022 - October 2023",
         "role": "Backend Developer",
         "company": "AIS.SC",
         "companyUrl": "https://aissc.dsi.uminho.pt/",
-        "description": "Worked mainly in backend, modifying, upgrading and researching new features to service."
+        "description": "Worked mainly in backend, modifying, upgrading and researching new features for the service."
       },
       {
         "period": "April 2022 - October 2024",
-        "role": "ioAcademy",
+        "role": "Junior Backend Developer · ioAcademy",
         "company": "ioTech",
         "companyUrl": "https://iotech.pt/",
-        "description": "Made various projects in trade of formation."
+        "description": "Made various projects in exchange for training."
       },
       {
         "period": "June 2022 - September 2022",
@@ -65,7 +65,7 @@
     ],
     "educationItems": [
       {
-        "period": "September 2023 - Present",
+        "period": "September 2023 - present",
         "degree": "Master in Engineering and Management of Information Systems",
         "institution": "Uminho",
         "institutionUrl": "https://www.uminho.pt/PT",
@@ -78,7 +78,9 @@
         "institutionUrl": "https://www.uminho.pt/PT",
         "description": "Finished with: 14.994/20"
       }
-    ]
+    ],
+    "info": "Info",
+    "close": "Close"
   },
   "home": {
     "readmeTitle": "🙋 README.md",
@@ -93,7 +95,11 @@
   "projects": {
     "title": "Projects",
     "github": "GitHub",
-    "live": "Live"
+    "live": "Live",
+    "tech": "Tech",
+    "techStack": "Tech Stack",
+    "about": "About",
+    "takeaways": "Key Takeaways"
   },
   "books": {
     "title": "Books",
@@ -102,7 +108,11 @@
       "finished": "Finished",
       "abandoned": "Abandoned",
       "want-to-read": "Want to Read"
-    }
+    },
+    "thoughts": "My Thoughts",
+    "takeaways": "Key Takeaways",
+    "language": "Language",
+    "details": "Details about {{title}}"
   },
   "articles": {
     "title": "Articles",
@@ -125,6 +135,13 @@
   "language": {
     "en": "English",
     "pt": "Português",
-    "es": "Español"
+    "es": "Español",
+    "change": "Change language"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
   }
 }

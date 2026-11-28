@@ -20,7 +20,7 @@ export function BookCard({ book, onClick }: BookCardProps) {
   return (
     <button
       onClick={onClick}
-      className="flex gap-4 rounded-xl border border-white/5 bg-white/[0.03] p-4 text-left transition-all hover:bg-white/[0.06] hover:border-white/10 hover:shadow-lg hover:shadow-black/20 focus:outline-none focus:ring-2 focus:ring-white/20 w-full"
+      className="flex gap-4 rounded-xl border border-border bg-card p-4 text-left transition-all hover:bg-muted/50 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring w-full cursor-pointer"
     >
       <img
         src={book.coverUrl}
@@ -30,11 +30,11 @@ export function BookCard({ book, onClick }: BookCardProps) {
       />
       <div className="flex flex-col justify-between py-1 min-w-0">
         <div>
-          <h3 className="font-semibold text-white/90 text-base leading-tight truncate">
+          <h3 className="font-semibold text-foreground text-base leading-tight truncate">
             {book.title}
           </h3>
-          <p className="mt-1 text-sm text-white/50">{book.author}</p>
-          <p className="mt-0.5 text-xs text-white/30">{book.year}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{book.author}</p>
+          <p className="mt-0.5 text-xs text-muted-foreground/70">{book.year}</p>
         </div>
         <Badge className={`w-fit text-[11px] ${statusClassName[book.status]}`}>
           {t(`books.status.${book.status}`)}

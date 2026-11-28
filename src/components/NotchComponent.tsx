@@ -13,7 +13,7 @@ export const Notch: React.FC<NotchHeaderProps> = ({ text, isActive }) => {
     <div className="relative flex items-center w-full lg:w-60 h-8 bg-muted/50 rounded-3xl overflow-hidden shadow-md">
       {/* Animated text */}
       <motion.div
-        className="flex flex-row gap-1 text-black font-medium items-center"
+        className="flex flex-row gap-1 w-full shrink-0 pl-3 text-black font-medium items-center"
         initial={{ x: "100%" }}
         animate={{ x: "-100%" }}
         transition={{

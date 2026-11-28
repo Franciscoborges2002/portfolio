@@ -6,11 +6,11 @@
     "books": "Livros"
   },
   "notch": {
-    "text": "Aberto a Oportunidades"
+    "text": "Atualmente a trabalhar"
   },
   "aside": {
     "role": "Mestrado em Engenharia e Gestão de Sistemas de Informação",
-    "working": "Aberto a oportunidades",
+    "working": "A trabalhar",
     "location": "Portugal",
     "downloadCV": "Descarregar CV",
     "contactMe": "Contactar",
@@ -28,18 +28,18 @@
         "description": ""
       },
       {
-        "period": "Dezembro 2024 - presente",
-        "role": "Desenvolvedor Backend & Investigador",
+        "period": "Dezembro 2024 - Junho 2026",
+        "role": "Backend Developer & Researcher",
         "company": "ccg",
         "companyUrl": "https://ccg.pt/",
         "description": ""
       },
       {
-        "period": "Novembro 2024 - presente",
+        "period": "Novembro 2024 - Novembro 2025",
         "role": "Desenvolvedor Mobile/Frontend",
         "company": "AIS.SC",
         "companyUrl": "https://aissc.dsi.uminho.pt/",
-        "description": "Trabalhei como desenvolvedor mobile e frontend principal. Liderou uma equipa de 3 programadores para construir a interface da aplicação de evento."
+        "description": "Trabalhei como desenvolvedor mobile e frontend principal. Liderei uma equipa de 3 programadores para construir a interface da aplicação do evento."
       },
       {
         "period": "Dezembro 2022 - Outubro 2023",
@@ -50,7 +50,7 @@
       },
       {
         "period": "Abril 2022 - Outubro 2024",
-        "role": "ioAcademy",
+        "role": "Desenvolvedor Backend Júnior · ioAcademy",
         "company": "ioTech",
         "companyUrl": "https://iotech.pt/",
         "description": "Realizei vários projetos em troca de formação."
@@ -65,7 +65,7 @@
     ],
     "educationItems": [
       {
-        "period": "Setembro 2023 - Presente",
+        "period": "Setembro 2023 - presente",
         "degree": "Mestrado em Engenharia e Gestão de Sistemas de Informação",
         "institution": "Uminho",
         "institutionUrl": "https://www.uminho.pt/PT",
@@ -78,7 +78,9 @@
         "institutionUrl": "https://www.uminho.pt/PT",
         "description": "Concluído com: 14.994/20"
       }
-    ]
+    ],
+    "info": "Info",
+    "close": "Fechar"
   },
   "home": {
     "readmeTitle": "🙋 Sobre Mim",
@@ -93,7 +95,11 @@
   "projects": {
     "title": "Projetos",
     "github": "GitHub",
-    "live": "Ver"
+    "live": "Ver",
+    "tech": "Tecnologias",
+    "techStack": "Tecnologias Utilizadas",
+    "about": "Sobre",
+    "takeaways": "Principais Aprendizagens"
   },
   "books": {
     "title": "Livros",
@@ -102,7 +108,11 @@
       "finished": "Lido",
       "abandoned": "Abandonado",
       "want-to-read": "Quero Ler"
-    }
+    },
+    "thoughts": "A Minha Opinião",
+    "takeaways": "Principais Aprendizagens",
+    "language": "Idioma",
+    "details": "Detalhes sobre {{title}}"
   },
   "articles": {
     "title": "Artigos",
@@ -125,6 +135,13 @@
   "language": {
     "en": "English",
     "pt": "Português",
-    "es": "Español"
+    "es": "Español",
+    "change": "Mudar idioma"
+  },
+  "theme": {
+    "toggle": "Alternar tema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema"
   }
 }
